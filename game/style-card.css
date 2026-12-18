@@ -1,0 +1,59 @@
+/* Cards: cost gem, suit shape, art window, name, ability, attack/health values. */
+.card {
+  position: relative; width: 112px; height: 158px; flex: none; border-radius: 12px;
+  background: linear-gradient(165deg, #fff8e6, #f3dfae); color: #2a1c08;
+  border: 3px solid var(--suit); box-shadow: 0 6px 16px #000b, inset 0 0 0 2px #fff8;
+  padding: 17px 6px 5px; text-align: center; transition: transform .18s ease, box-shadow .18s ease;
+  user-select: none;
+}
+.card-cost {
+  position: absolute; top: -9px; left: -9px; width: 32px; height: 32px; z-index: 3;
+  background: radial-gradient(circle at 35% 30%, #bff0ff, #1e88c7 70%); color: #fff;
+  font-size: 19px; font-weight: bold; line-height: 32px; border-radius: 50%;
+  border: 2px solid #eaf9ff; box-shadow: 0 3px 8px #000a;
+}
+.card-suit {
+  position: absolute; top: -9px; right: -9px; width: 32px; height: 32px; z-index: 3;
+  background: var(--deep); color: var(--suit); font-size: 19px; line-height: 30px;
+  border-radius: 50%; border: 2px solid var(--suit); box-shadow: 0 3px 8px #000a;
+}
+.card-art {
+  height: 56px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  border: 2px solid var(--deep); margin-bottom: 4px;
+}
+.card-art span { font-size: 40px; color: #fff; text-shadow: 0 3px 8px #000c; }
+.art-ember { background: radial-gradient(circle at 50% 85%, #ffd94d, #ff7a45 55%, #7a2410); }
+.art-tide  { background: radial-gradient(circle at 50% 20%, #bff0ff, #4fc3e8 55%, #0d3d5c); }
+.art-grove { background: radial-gradient(circle at 50% 80%, #d8ffb0, #7ed957 55%, #1d4d1a); }
+.art-star  { background: radial-gradient(circle at 50% 30%, #fff3b0, #ffd94d 45%, #4a2c82); }
+.card-name { font-weight: bold; font-size: 13.5px; line-height: 1.1; min-height: 30px; }
+.card-ability { font-size: 10.5px; font-style: italic; color: #5c4517; min-height: 23px; line-height: 1.15; }
+.card-values { display: flex; justify-content: space-between; font-size: 18px; font-weight: bold; }
+.card-attack { color: #b3540a; } .card-health { color: #c2182e; }
+.card-health.hurt { color: #ff2e2e; text-shadow: 0 0 6px #ff2e2e88; }
+
+.hand-card { margin: 0 -3px; width: 106px; cursor: pointer; }
+.hand-card:hover { transform: translateY(-26px) scale(1.14) rotate(0deg) !important; z-index: 30 !important;
+  box-shadow: 0 16px 30px #000c, 0 0 24px var(--suit); }
+.hand-card.playable { box-shadow: 0 6px 16px #000b, 0 0 16px #ffd94d; }
+.hand-card.unplayable { filter: saturate(.45) brightness(.82); }
+.table-card { width: 102px; height: 144px; animation: card-snap .3s ease; }
+.table-card .card-art { height: 46px; } .table-card .card-art span { font-size: 32px; }
+.table-card .card-name { font-size: 13px; min-height: 29px; }
+@keyframes card-snap { from { transform: translateY(-16px) scale(1.1); opacity: .4; } to { transform: none; opacity: 1; } }
+.ready-to-attack { cursor: pointer; box-shadow: 0 6px 16px #000b, 0 0 20px #7ed957; }
+.ready-to-attack:hover { transform: translateY(-8px) scale(1.06); }
+.selected-attacker { outline: 4px solid #ff5b4d; transform: translateY(-12px) scale(1.1);
+  box-shadow: 0 14px 28px #000c, 0 0 30px #ff5b4d; z-index: 5; }
+.targetable { cursor: crosshair; outline: 3px dashed #ff5b4d; animation: target-pulse .7s infinite alternate; }
+@keyframes target-pulse { from { box-shadow: 0 0 8px #ff5b4d66; } to { box-shadow: 0 0 26px #ff5b4d; } }
+.exhausted { filter: saturate(.5) brightness(.85); transform: rotate(4deg); }
+.card-back {
+  width: 56px; height: 80px; margin: 0 -8px; border-radius: 9px; flex: none;
+  background: repeating-linear-gradient(45deg, #31457f 0 8px, #22335f 8px 16px);
+  border: 3px solid #c9a45c; display: flex; align-items: center; justify-content: center;
+  color: #ffd94d; font-size: 28px; box-shadow: 0 5px 12px #000a;
+}
+.hand-empty { font-style: italic; opacity: .8; }
+.showcase-card { width: 128px; height: 180px; }
+.showcase-card .card-art { height: 68px; }
